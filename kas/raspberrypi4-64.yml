@@ -1,0 +1,50 @@
+header:
+  version: 14
+
+machine: raspberrypi4-64
+distro: bartenderos
+
+target:
+  - bartenderos-image
+
+repos:
+  poky:
+    url: https://git.yoctoproject.org/poky
+    branch: scarthgap
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    branch: scarthgap
+    layers:
+      meta-oe:
+      meta-networking:
+      meta-python:
+      meta-multimedia:
+
+  meta-raspberrypi:
+    url: https://git.yoctoproject.org/meta-raspberrypi
+    branch: scarthgap
+
+  meta-bartenderos:
+    path: meta-bartenderos
+
+local_conf_header:
+  bartenderos-rpi4: |
+    ENABLE_UART = "1"
+    DISABLE_SPLASH = "1"
+    DISABLE_RPI_BOOT_LOGO = "1"
+    DISABLE_OVERSCAN = "1"
+    BOOT_DELAY = "0"
+    BOOT_DELAY_MS = "0"
+
+    IMAGE_FSTYPES += "wic.bz2"
+
+    LICENSE_FLAGS_ACCEPTED += "synaptics-killswitch"
+
+    CMDLINE:append = " quiet loglevel=3 splash"
+
+    IMAGE_INSTALL:append = " linux-firmware-rpidistro-bcm43455"

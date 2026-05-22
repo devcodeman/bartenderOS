@@ -1,0 +1,35 @@
+# Yocto output
+build*/
+tmp*/
+sstate-cache*/
+downloads*/
+cache*/
+
+# Images/artifacts
+*.wic
+*.wic.*
+*.img
+*.sdimg
+*.iso
+*.tar
+*.tar.*
+*.manifest
+*.testdata.json
+*.qemuboot.conf
+
+# Local config
+conf/local.conf
+conf/bblayers.conf
+local.conf
+bblayers.conf
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+*.swp
